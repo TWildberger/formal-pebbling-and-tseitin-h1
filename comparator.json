@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PebblingAndTseitinH1.bennett_li_vitanyi_dirty_capacity_upper_bound",
+    "PebblingAndTseitinH1.bennett_clean_singleton_capacity_upper_bound",
+    "PebblingAndTseitinH1.dirty_capacity_sharp_S1_S2_S3_S4",
+    "PebblingAndTseitinH1.clean_capacity_sharp_and_knuth_levine_25_beats_27",
+    "PebblingAndTseitinH1.reversible_trace_adjoint_roundtrip_to_empty",
+    "PebblingAndTseitinH1.cohomological_h1_parity_obstruction_unsat",
+    "PebblingAndTseitinH1.tseitin_odd_charge_graph_unsat_for_all_graphs",
+    "PebblingAndTseitinH1.tseitin_triangle_minimal_unsat_and_single_vertex_gluing",
+    "PebblingAndTseitinH1.mermin_peres_magic_square_contextuality_h1_obstruction",
+    "PebblingAndTseitinH1.mermin_peres_all_six_five_context_subpresheaves_glue",
+    "PebblingAndTseitinH1.mutant_overclaimed_s3_reaches_clean_5_rejected",
+    "PebblingAndTseitinH1.mutant_even_charge_tseitin_false_obstruction_rejected"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

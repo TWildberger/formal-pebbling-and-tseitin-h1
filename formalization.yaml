@@ -1,0 +1,177 @@
+version: v0.4
+project:
+  name: "Reversible Pebbling Space-Capacity Laws and Simplicial H^1(G, F_2) Cohomological CSP and Contextuality Obstructions"
+  description: >-
+    Zero-Mathlib, choice-free pure-Init Lean 4.36.0 formalization proving twelve unconditional
+    theorems with 0 sorrys (outside Challenge.lean stubs), 0 Classical.choice, 0 native_decide,
+    and 0 Nat.sub ([propext, Quot.sound] only), verified across 7 independent Lean 4 kernels
+    (lean, leanchecker, leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron):
+    (1)-(5) Universal all-S Bennett-Li-Vitanyi dirty reversible pebbling capacity upper bound
+    (v < 2^S) and Bennett clean singleton capacity bound (2*n <= 2^S) proved via midpoint doorway
+    cuts and time-reversal trace duality, sharpness across S in {1, 2, 3, 4}, universal reversible
+    uncomputation adjoint roundtrip (ops ++ adjointTrace ops -> some []), and the 25-step
+    Knuth-Levine clean schedule at S = 4, N = 8 strictly beating Bennett's 3^3 = 27 recursion;
+    (6)-(10) Universal simplicial H^1(G, F_2) != 0 cohomological parity unsatisfiability for
+    arbitrary finite XOR constraint systems, universal odd-charge Tseitin graph unsatisfiability
+    over arbitrary finite graphs, minimal unsatisfiable core on odd-charge K_3 (3/3 single-vertex
+    deletions glue), and Mermin-Peres 3x3 magic-square quantum contextuality obstruction vs.
+    6/6 proper 5-context H^0 presheaf gluing; plus (11)-(12) two boundary-falsifier theorems.
+  authors:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+classification:
+  arxiv:
+  - cs.CC
+  - quant-ph
+  - cs.LO
+  msc2020:
+  - '68Q17'
+  - '03F20'
+  - '81P13'
+  - '68V20'
+sources:
+- title: "Time/space trade-offs for reversible computation"
+  authors:
+  - Charles H. Bennett
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1137/0218053
+  location: "SIAM Journal on Computing 18(4) (1989), 766-776"
+  note: >-
+    Establishes clean reversible pebbling capacity 2^(S-1) and 3^k recursive schedules on
+    linear dependency chains.
+- title: "Reversibility and adiabatic computation: trading time and space for energy"
+  authors:
+  - Ming Li
+  - Paul M. B. Vitányi
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1098/rspa.1996.0039
+  location: "Proceedings of the Royal Society of London A 452 (1996), 769-789"
+  note: >-
+    Establishes the exact dirty reversible pebbling capacity 2^S - 1 and optimal clean
+    schedules including the 25-step S = 4, N = 8 schedule (Levine-Sherman / Knuth).
+- title: "On the complexity of derivation in propositional calculus"
+  authors:
+  - Grigori S. Tseitin
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1007/978-3-642-81955-1_28
+  location: "Studies in Constructive Mathematics and Mathematical Logic, Part II (1968), 115-125"
+  note: >-
+    Introduces odd-charge graph parity formulas and their unsatisfiability by edge-incidence
+    double-counting mod 2.
+- title: "The sheaf-theoretic structure of non-locality and contextuality"
+  authors:
+  - Samson Abramsky
+  - Adam Brandenburger
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1088/1367-2630/13/11/113036
+  location: "New Journal of Physics 13 (2011), 113036"
+  note: >-
+    Characterizes quantum contextuality (including the Mermin-Peres 3x3 magic square) as an
+    obstruction to global presheaf sections despite local compatibility on proper sub-covers.
+status:
+  scope: >-
+    Complete choice-free pure-Init Lean 4.36.0 proofs of all twelve theorems declared in
+    comparator.json (0 sorrys in Solution.lean, 0 Classical.choice, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    - GPT-6.3 Astra
+    framework: Google Antigravity
+    tool_setup: >-
+      Under the direction of Tyler Wildberger, choice-free pure-Init Lean 4.36.0 proofs were
+      synthesized and verified across all 7 independent Lean 4 kernels (lean, leanchecker,
+      leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron) alongside leanexport
+      NDJSON de Bruijn Type-AST parity and 4/4 negative mutation rejection checks.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed by Tyler Wildberger against Bennett (1989), Li-Vitanyi (1996), Tseitin (1968),
+    Mermin (1990) / Peres (1990), and Abramsky-Brandenburger (2011), with compile-time
+    Audit.lean axiom verification ([propext, Quot.sound] only) and 7-kernel replay receipts.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: PebblingAndTseitinH1
+  statements:
+  - source: "Li & Vitányi (1996) dirty reversible pebbling capacity upper bound"
+    lean: PebblingAndTseitinH1.bennett_li_vitanyi_dirty_capacity_upper_bound
+    module: Solution
+    status: proved
+    note: "Proves v < 2^sCap for every reachable live node v under pebble cap sCap."
+  - source: "Bennett (1989) clean singleton reversible pebbling capacity upper bound"
+    lean: PebblingAndTseitinH1.bennett_clean_singleton_capacity_upper_bound
+    module: Solution
+    status: proved
+    note: "Proves 2 * n <= 2^sCap whenever replayLinear sCap [] ops = some [n]."
+  - source: "Dirty capacity sharpness at S = 1, 2, 3, 4"
+    lean: PebblingAndTseitinH1.dirty_capacity_sharp_S1_S2_S3_S4
+    module: Solution
+    status: proved
+    note: "Constructs schedules reaching 1, 3, 7, 15 and proves unreachability of 8 (S=3) and 16 (S=4)."
+  - source: "Clean capacity sharpness and Knuth-Levine 25-step (< 3^3 = 27) schedule at S = 4, N = 8"
+    lean: PebblingAndTseitinH1.clean_capacity_sharp_and_knuth_levine_25_beats_27
+    module: Solution
+    status: proved
+    note: "Verifies optimal clean schedules [1], [2], [4], 25-step [8] < 27, and clean unreachability of [9] at S=4."
+  - source: "Bennett (1989) universal reversible uncomputation roundtrip"
+    lean: PebblingAndTseitinH1.reversible_trace_adjoint_roundtrip_to_empty
+    module: Solution
+    status: proved
+    note: "Proves replayLinear sCap [] (ops ++ adjointTrace ops) = some [] for every valid trace ops."
+  - source: "Simplicial H^1(G, F_2) != 0 cohomological parity obstruction for finite XOR systems"
+    lean: PebblingAndTseitinH1.cohomological_h1_parity_obstruction_unsat
+    module: Solution
+    status: proved
+    note: "Proves global unsatisfiability from any dual H^1 cocycle witness y via F_2 Fubini double-counting."
+  - source: "Tseitin (1968) universal odd-charge graph unsatisfiability"
+    lean: PebblingAndTseitinH1.tseitin_odd_charge_graph_unsat_for_all_graphs
+    module: Solution
+    status: proved
+    note: "Proves unsatisfiability of tseitinXorSystem G charge for every finite graph G with odd total charge."
+  - source: "Minimal unsatisfiable core and 3/3 single-vertex deletion H^0 gluing on odd-charge K_3"
+    lean: PebblingAndTseitinH1.tseitin_triangle_minimal_unsat_and_single_vertex_gluing
+    module: Solution
+    status: proved
+    note: "Proves odd-charge K_3 is globally unsatisfiable while every 2-vertex proper sub-cover glues."
+  - source: "Mermin (1990) & Peres (1990) 3x3 magic-square quantum contextuality H^1 obstruction"
+    lean: PebblingAndTseitinH1.mermin_peres_magic_square_contextuality_h1_obstruction
+    module: Solution
+    status: proved
+    note: "Certifies allClausesWitness as an H^1 cocycle and proves global non-contextual unsatisfiability."
+  - source: "Abramsky & Brandenburger (2011) 6/6 maximal proper 5-context H^0 presheaf gluing on Mermin-Peres"
+    lean: PebblingAndTseitinH1.mermin_peres_all_six_five_context_subpresheaves_glue
+    module: Solution
+    status: proved
+    note: "Constructs explicit satisfying sections after dropping any one of the 6 row/column contexts."
+  - source: "Boundary falsifier: clean reachability of node 5 at S = 3 rejected"
+    lean: PebblingAndTseitinH1.mutant_overclaimed_s3_reaches_clean_5_rejected
+    module: Solution
+    status: proved
+    note: "Proves replayLinear 3 [] ops != some [5] for all schedules ops."
+  - source: "Boundary falsifier: even-charge Tseitin on K_3 admits global H^0 section"
+    lean: PebblingAndTseitinH1.mutant_even_charge_tseitin_false_obstruction_rejected
+    module: Solution
+    status: proved
+    note: "Proves evenTriangleCharge kills the H^1 obstruction and admits a satisfying assignment."
+acknowledgements: >-
+  Lean 4, Comparator, Charles H. Bennett, Ming Li, Paul M. B. Vitányi, Donald E. Knuth,
+  Robert Y. Levine, Alan T. Sherman, Grigori S. Tseitin, N. David Mermin, Asher Peres,
+  Samson Abramsky, and Adam Brandenburger.
